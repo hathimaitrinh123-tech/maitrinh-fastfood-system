@@ -55,18 +55,34 @@ $cart_count = isset($_SESSION['cart']) ? array_sum($_SESSION['cart']) : 0;
 
     <!-- Navbar -->
     <nav class="bg-red-600 text-white shadow-lg sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
             <a href="index.php" class="text-2xl font-extrabold tracking-wide flex items-center gap-2">
                 <i class="fa-solid fa-burger text-yellow-300"></i> MaiTrinh
             </a>
-            <div class="flex items-center gap-5 text-sm md:text-base font-medium">
-                <a href="index.php" class="hover:text-yellow-300">Thực đơn</a>
-                <a href="track_order.php" class="hover:text-yellow-300"><i class="fa-solid fa-truck-fast"></i> Theo dõi đơn</a>
-                <a href="cart.php" class="bg-yellow-400 text-red-900 px-4 py-2 rounded-full font-bold hover:bg-yellow-300 transition flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-4 md:gap-5 text-sm md:text-base font-medium">
+                <a href="index.php" class="hover:text-yellow-300 whitespace-nowrap">Thực đơn</a>
+                <a href="track_order.php" class="hover:text-yellow-300 whitespace-nowrap"><i class="fa-solid fa-truck-fast"></i> Theo dõi đơn</a>
+                <?php if (!empty($_SESSION['customer_id'])): ?>
+                    <span class="text-yellow-200 text-sm whitespace-nowrap">
+                        <i class="fa-solid fa-user-check mr-1"></i>
+                        Xin chào, <strong><?= htmlspecialchars($_SESSION['customer_name'] ?? 'Khách hàng') ?></strong>
+                    </span>
+                    <a href="logout.php" class="text-red-100 hover:text-yellow-300 text-sm whitespace-nowrap">
+                        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                    </a>
+                <?php else: ?>
+                    <a href="login.php" class="hover:text-yellow-300 whitespace-nowrap">
+                        <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+                    </a>
+                    <a href="register.php" class="bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg text-sm whitespace-nowrap transition">
+                        Đăng ký
+                    </a>
+                <?php endif; ?>
+                <a href="cart.php" class="bg-yellow-400 text-red-900 px-4 py-2 rounded-full font-bold hover:bg-yellow-300 transition flex items-center gap-2 whitespace-nowrap">
                     <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng 
                     <span class="bg-red-600 text-white text-xs px-2 py-0.5 rounded-full"><?= $cart_count ?></span>
                 </a>
-                <a href="admin/login.php" class="text-red-200 hover:text-white text-sm"><i class="fa-solid fa-user-shield"></i> Quản trị</a>
+                <a href="admin/login.php" class="text-red-200 hover:text-white text-sm whitespace-nowrap"><i class="fa-solid fa-user-shield"></i> Quản trị</a>
             </div>
         </div>
     </nav>

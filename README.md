@@ -3,8 +3,9 @@
 Đồ án cơ sở ngành - Khoa Công nghệ Thông tin, Trường Đại học Nghệ An.
 
 ## Công nghệ sử dụng
-- PHP (PDO, Session), MySQL (`fastfood_db`)
-- Tailwind CSS, Chart.js
+- **Backend & Cơ sở dữ liệu:** PHP (PDO, Session), PHPMailer (gửi mã xác thực OTP qua email), MySQL (`fastfood_db` – 8 bảng)
+- **Frontend & Thư viện:** HTML5, JavaScript, Tailwind CSS, Chart.js
+- **Môi trường triển khai:** XAMPP (Apache & MySQL)
 
 ## Hướng dẫn cài đặt trên XAMPP
 1. Sao chép thư mục dự án vào `C:\xampp\htdocs\maitrinh-fastfood-system\`.
